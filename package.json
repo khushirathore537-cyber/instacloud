@@ -1,0 +1,20 @@
+{
+  "name": "instacloud-social-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A JavaScript photo-sharing app inspired by the supplied cloud architecture guide.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cloudinary": "^2.5.1",
+    "dotenv": "^16.4.7",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.13.1",
+    "redis": "^4.7.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

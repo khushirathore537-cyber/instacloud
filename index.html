@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#faf9f6" />
+    <meta name="description" content="A cloud-ready photo sharing social app." />
+    <title>InstaCloud — moments, together</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#home" aria-label="InstaCloud home"><span class="brand-mark">i</span><span class="brand-name">instacloud</span></a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span><span>Home</span></button>
+          <button class="nav-item" data-view="search"><span class="nav-icon">⌕</span><span>Search</span></button>
+          <button class="nav-item" data-view="explore"><span class="nav-icon">▦</span><span>Explore</span></button>
+          <button class="nav-item" data-view="messages"><span class="nav-icon">➤</span><span>Messages</span><span class="nav-badge">3</span></button>
+          <button class="nav-item" data-view="notifications"><span class="nav-icon">♡</span><span>Notifications</span></button>
+          <button class="nav-item" data-action="create"><span class="nav-icon">⊞</span><span>Create</span></button>
+          <button class="nav-item" data-view="profile"><span class="nav-avatar">M</span><span>Profile</span></button>
+        </nav>
+        <button class="more-button"><span class="nav-icon">☰</span><span>More</span></button>
+        <div class="sidebar-note"><span class="note-sparkle">✳</span><p>Little moments<br />make a big life.</p><span class="note-line"></span><small>Share yours today</small></div>
+      </aside>
+
+      <main class="main-column">
+        <header class="mobile-header"><a class="brand" href="#home"><span class="brand-mark">i</span><span class="brand-name">instacloud</span></a><div><button class="icon-button" data-view="notifications" aria-label="Notifications">♡</button><button class="icon-button" data-action="create" aria-label="Create post">＋</button></div></header>
+        <div class="mobile-search"><span>⌕</span><input id="search-input-mobile" placeholder="Search people and places" aria-label="Search" /></div>
+        <section class="welcome-row"><div><span class="eyebrow">TUESDAY, DECEMBER 2</span><h1>A little inspiration<br class="mobile-break" /> for your day<span class="title-dot">.</span></h1></div><div class="weather-pill"><span>☀</span><div><strong>Good vibes</strong><small>It's a lovely day to share</small></div></div></section>
+        <section class="stories-section" aria-label="Stories"><div class="section-heading"><div><h2>Your circle</h2><p>See what friends are up to</p></div><button class="text-button" id="view-stories">View all <span>→</span></button></div><div id="stories" class="stories-row"></div></section>
+        <div class="feed-layout"><section class="feed" aria-label="Your feed"><div class="feed-heading"><h2>For you</h2><button class="filter-button">Following <span>⌄</span></button></div><div id="posts"></div><div class="end-note"><span>✳</span><p>You're all caught up</p><small>Take a moment and enjoy your day.</small></div></section>
+        <aside class="right-rail"><div class="profile-switch"><div class="avatar avatar-me">M</div><div><strong>maya.j</strong><small>Maya Johnson</small></div><button class="text-button">Switch</button></div><div class="suggestion-head"><span>Suggested for you</span><button class="tiny-link" id="see-all">See All</button></div><div id="suggestions"></div><div class="rail-footer"><span>About</span><span>Press</span><span>API</span><span>Jobs</span><span>Privacy</span><span>Terms</span><p>© 2026 INSTACLOUD</p></div><div class="build-tag"><span class="build-dot"></span> A little corner of the cloud</div></aside></div>
+      </main>
+    </div>
+
+    <nav class="bottom-nav" aria-label="Mobile navigation"><button class="active" data-view="home" aria-label="Home">⌂</button><button data-view="explore" aria-label="Explore">▦</button><button data-action="create" aria-label="Create">⊞</button><button data-view="notifications" aria-label="Notifications">♡</button><button data-view="profile" aria-label="Profile"><span class="nav-avatar">M</span></button></nav>
+
+    <div class="toast" id="toast" role="status"></div>
+    <dialog id="create-dialog" class="create-dialog"><form method="dialog" class="dialog-top"><button class="back-button" value="cancel" aria-label="Close">←</button><strong>Create new post</strong><button class="share-button" id="share-post" type="button" disabled>Share</button></form><div class="create-body" id="create-body"><div class="upload-empty"><div class="upload-symbol">↥</div><h2>Share a moment</h2><p>Choose a photo to get started</p><label class="choose-photo">Select from computer<input id="photo-input" type="file" accept="image/*" /></label><small>Your photo stays in this browser in this demo</small></div></div></dialog>
+    <dialog id="comments-dialog" class="comments-dialog"><form method="dialog" class="dialog-top"><button class="back-button" value="cancel" aria-label="Close">←</button><strong>Comments</strong><span></span></form><div id="comment-list" class="comment-list"></div><form id="comment-form" class="comment-form"><span class="avatar-small">M</span><input id="comment-input" placeholder="Add a comment..." maxlength="500" required /><button type="submit">Post</button></form></dialog>
+    <script src="app.js"></script>
+  </body>
+</html>
